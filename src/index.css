@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Base Configurations */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Print Rules for ResumePreview */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #main-nav-header, #scroll-progress-bar, #cursor-dot, #cursor-ring, #particle-canvas, #main-footer, #contact-form-submit {
+    display: none !important;
+  }
+  .print\:absolute,
+  .print\:absolute * {
+    visibility: visible !important;
+  }
+  .print\:absolute {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto !important;
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Smooth customized Webkit scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(30, 41, 59, 0.8);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+/* Glassmorphic border glow presets */
+.glass-glow {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.02), inset 0 0 12px rgba(255, 255, 255, 0.02);
+}
